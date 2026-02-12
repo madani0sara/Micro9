@@ -1,0 +1,31 @@
+int mq9Pin = A0;
+int gasThreshold = 500;
+int ledPin = 13;
+
+void setup() {
+
+  Serial.begin(9600);
+  Serial.println("MQ9 Gas Sensor Test");
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+
+  int sensorValue = analogRead(mq9Pin);
+
+  Serial.print("Sensor Value: ");
+  Serial.println(sensorValue);
+
+日 if (sensorValue> gasThreshold) {
+Serial.println("GAS DETECTED!");
+digitalWrite(ledPin, HIGH);
+}
+
+else {
+
+  digitalWrite(ledPin, LOW);
+  Serial.println("GAS NOT DETECTED!");
+}
+
+delay(1000);
+}
